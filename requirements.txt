@@ -1,0 +1,5 @@
+# deskhand runs on the Python standard library alone.
+# Nothing to install here.
+#
+# Optional: read PDF CVs and PDF job postings.
+#   pip install -r requirements-pdf.txt

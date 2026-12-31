@@ -1,0 +1,24 @@
+{
+  "full_name": "Your Name",
+  "email": "you@example.com",
+  "phone": "+91 00000 00000",
+  "city": "Your City",
+  "links": {
+    "linkedin": "https://linkedin.com/in/your-handle",
+    "github": "https://github.com/your-handle",
+    "portfolio": ""
+  },
+  "headline": "one line about what you do",
+  "summary": "two sentences about your work, with real numbers if you have them",
+  "education": [
+    {"degree": "B.Tech Computer Science", "institution": "Your College", "year": "2025"}
+  ],
+  "experience": [
+    {"title": "Data Analyst", "organisation": "Company", "period": "2025 to 2026",
+     "detail": "what you actually did"}
+  ],
+  "skills": ["Python", "SQL", "Excel"],
+  "languages": ["English", "Hindi"],
+  "notice_period": "immediate",
+  "willing_to_relocate": "yes"
+}

@@ -1,0 +1,2 @@
+# Optional extra: PDF text extraction for CVs and postings.
+pypdf==5.1.0

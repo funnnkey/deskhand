@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deskhand"
+version = "0.1.0"
+description = "A small, local-first agent that tidies your files and prepares job applications. Nothing leaves your machine except the model call you configure."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Abhinav Pandey" }]
+keywords = ["cli", "files", "job-search", "local-first", "agent"]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf==5.1.0"]
+browser = ["playwright==1.49.0"]
+
+[project.scripts]
+deskhand = "deskhand.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["deskhand*"]
