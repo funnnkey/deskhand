@@ -35,6 +35,12 @@ def build_parser() -> argparse.ArgumentParser:
     setup = groups.add_parser("setup", help="first run: create the config and allow one folder")
     setup.add_argument("folder", help="the folder deskhand may touch, for example ~/Documents")
 
+    chat = groups.add_parser(
+        "chat", help="talk to deskhand in plain words (local Ollama by default)"
+    )
+    chat.add_argument("--model", help="model name, for example llama3.1:8b")
+    chat.add_argument("--base-url", help="OpenAI-compatible endpoint, for example http://localhost:11434/v1")
+
     config = groups.add_parser("config", help="set up and inspect the config file")
     config_sub = config.add_subparsers(dest="action", required=True)
     init = config_sub.add_parser("init", help="write a default config file")
@@ -125,10 +131,30 @@ def _print(args, payload, lines=None):
         print(line)
 
 
+def cmd_chat(args) -> int:
+    from . import chat as chat_mod
+
+    cfg = _cfg(args)
+    if not cfg.allowed_roots:
+        print("no allowed folder yet, so deskhand could not read or change anything.")
+        print("allow one first:  python3 -m deskhand config allow ~/Documents")
+        return 2
+    return chat_mod.run(
+        cfg,
+        model=args.model,
+        base_url=args.base_url,
+        assume_yes=args.yes,
+        dry_run=args.dry_run,
+    )
+
+
 def cmd_doctor(args) -> int:
+    from . import chat as chat_mod
+
     cfg = _cfg(args)
     roots = cfg.allowed_roots
     llm = LLM(cfg.api_key or "", cfg.base_url, cfg.model, cfg.timeout)
+    chat_base, chat_model = chat_mod.resolve_endpoint(cfg)
     report = {
         "python": sys.version.split()[0],
         "config_path": str(cfg.path),
@@ -140,6 +166,8 @@ def cmd_doctor(args) -> int:
         "model_endpoint": cfg.base_url,
         "model": cfg.model,
         "api_key_set": llm.available,
+        "chat_endpoint": chat_base,
+        "chat_model": chat_model,
     }
     lines = [
         "python           %s" % report["python"],
@@ -150,6 +178,7 @@ def cmd_doctor(args) -> int:
         "applications     %s" % report["applications_dir"],
         "model            %s at %s" % (cfg.model, cfg.base_url),
         "API key          %s" % ("set" if llm.available else "not set - file commands work without it"),
+        "chat             %s at %s" % (chat_model, chat_base),
     ]
     _print(args, report, lines)
     return 0
@@ -432,6 +461,8 @@ def main(argv=None) -> int:
             return cmd_doctor(args)
         if args.group == "setup":
             return cmd_setup(args)
+        if args.group == "chat":
+            return cmd_chat(args)
         if args.group == "config":
             return cmd_config(args)
         if args.group == "files":

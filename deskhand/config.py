@@ -48,6 +48,9 @@ class Config:
         merged["model"] = model
         self.data = merged
         self.path = path
+        # The file as it was read, so callers can tell a value the user set
+        # from one that is only the built-in default.
+        self.raw = dict(data or {})
 
     # --- folders -----------------------------------------------------
     @property
@@ -73,6 +76,18 @@ class Config:
     @property
     def model(self) -> str:
         return os.environ.get("DESKHAND_MODEL") or self.data["model"]["model"]
+
+    @property
+    def explicit_base_url(self):
+        """The base_url written in the config file, or None when it is only the default."""
+        value = (self.raw.get("model") or {}).get("base_url")
+        return str(value) if value else None
+
+    @property
+    def explicit_model(self):
+        """The model written in the config file, or None when it is only the default."""
+        value = (self.raw.get("model") or {}).get("model")
+        return str(value) if value else None
 
     @property
     def timeout(self) -> float:
