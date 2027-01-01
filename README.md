@@ -46,7 +46,7 @@ python3 -m playwright install chromium
 sudo "$(which python3)" -m playwright install-deps chromium
 ```
 
-That last line downloads Chromium and installs the system libraries it needs. It takes a couple of minutes.
+Those two lines download Chromium and install the system libraries it needs. They take a couple of minutes.
 
 **3. First run, one command.** This creates the config and allows exactly one folder:
 
