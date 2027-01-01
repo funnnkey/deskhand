@@ -42,7 +42,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -r requirements-browser.txt
-python3 -m playwright install --with-deps chromium
+python3 -m playwright install chromium
+sudo "$(which python3)" -m playwright install-deps chromium
 ```
 
 That last line downloads Chromium and installs the system libraries it needs. It takes a couple of minutes.
